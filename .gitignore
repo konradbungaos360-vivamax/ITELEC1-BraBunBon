@@ -55,3 +55,6 @@ auth.json
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Generated Laravel cache files
+/bootstrap/cache/*.php
