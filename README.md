@@ -3,7 +3,7 @@
 ## Group Name: BraBunBon
 
 ### Members and Roles
-
+ge
 | Member | Role |
 |---|---|
 | Branzuela, Jim Louise P. | Frontend and Blade Developer |
@@ -12,14 +12,9 @@
 
 ## Project Description
 
-The Boarding House Management System is a web-based application
-designed for a fictional boarding house in Mandaue City that
-provides private rooms and shared bed spaces for students.
+The Boarding House Management System is a web-based application designed to streamline accommodation and reservation management for a fictional student boarding house in Mandaue City, offering private rooms and shared bed spaces.
 
-The system aims to help students browse accommodations, view
-rental rates and vacancies, submit reservation requests, and
-track their reservation status. It will also help the boarding
-house owner manage accommodations and reservations efficiently.
+The system allows students to browse available accommodations, view rental rates and vacancies, submit reservation requests, and track their reservation status. It also provides the boarding house owner with a centralized platform to manage accommodation listings, monitor occupancy, and process reservations, reducing manual record-keeping and improving operational efficiency.
 
 ## Technology Stack
 
