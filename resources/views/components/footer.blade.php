@@ -7,7 +7,8 @@
 
             <p>
                 Providing comfortable and convenient
-                student accommodation in Mandaue City.
+                student accommodation in Mandaue City,
+                Close to Matt Cogo.
             </p>
         </div>
 

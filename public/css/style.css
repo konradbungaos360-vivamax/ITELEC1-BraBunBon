@@ -485,3 +485,494 @@ button, input, select, textarea {
         padding-bottom: 30px;
     }
 }
+
+/* ==============================
+   13. HOME PAGE HERO
+============================== */
+
+.home-hero {
+    padding: 48px 0 20px;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    align-items: center;
+    gap: 40px;
+    padding: 48px;
+    background-color: var(--secondary);
+    border-radius: var(--radius);
+}
+
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 16px;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.hero-content h1 {
+    font-size: clamp(32px, 4vw, 52px);
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    max-width: 600px;
+    font-size: 17px;
+    color: var(--text);
+    margin-bottom: 28px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hero-visual {
+    background-color: var(--primary);
+    color: var(--secondary);
+    padding: 36px 24px;
+    border-radius: var(--radius);
+    text-align: center;
+}
+
+.hero-house-icon {
+    display: block;
+    width: 150px;
+    max-width: 70%;
+    margin: 0 auto 24px;
+}
+
+.hero-visual h2 {
+    color: #FFFFFF;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.hero-visual p {
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+/* ==============================
+   14. HOME PAGE BENEFITS
+============================== */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.benefit-card {
+    text-align: left;
+}
+
+.benefit-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background-color: var(--secondary);
+    color: var(--primary);
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.benefit-card h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.benefit-card p {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 0;
+}
+
+/* ==============================
+   15. FEATURED ACCOMMODATIONS
+============================== */
+
+.featured-section {
+    background-color: #EDF1EC;
+}
+
+.featured-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.room-visual {
+    background-color: var(--secondary);
+    color: var(--primary);
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.room-visual svg {
+    width: 72px;
+}
+
+.category-label {
+    display: inline-block;
+    align-self: flex-start;
+    background-color: var(--secondary);
+    color: var(--primary);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.featured-card h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.room-description {
+    color: var(--muted);
+    font-size: 14px;
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.room-price {
+    font-size: 23px;
+    font-weight: bold;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.room-price span {
+    font-size: 13px;
+    font-weight: normal;
+    color: var(--muted);
+}
+
+.room-availability {
+    color: var(--success);
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 0;
+}
+
+.section-action {
+    text-align: center;
+    margin-top: 32px;
+}
+
+/* ==============================
+   16. HOME PAGE CALL TO ACTION
+============================== */
+
+.home-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    background-color: var(--secondary);
+    padding: 36px;
+    border-radius: var(--radius);
+}
+
+.home-cta h2 {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.home-cta p {
+    color: var(--muted);
+    margin-bottom: 0;
+}
+
+.home-cta .btn {
+    flex-shrink: 0;
+}
+
+/* ==============================
+   17. HOME PAGE RESPONSIVENESS
+============================== */
+
+@media (max-width: 768px) {
+
+    .home-hero {
+        padding-top: 24px;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 24px;
+    }
+
+    .hero-content h1 {
+        font-size: 34px;
+    }
+
+    .hero-content p {
+        font-size: 15px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+    }
+
+    .hero-visual {
+        padding: 26px 20px;
+    }
+
+    .hero-house-icon {
+        width: 110px;
+    }
+
+    .room-visual {
+        height: 120px;
+    }
+
+    .home-cta {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 24px;
+    }
+
+    .home-cta h2 {
+        font-size: 24px;
+    }
+
+    .home-cta .btn {
+        width: 100%;
+    }
+}
+
+/* ==============================
+   18. ABOUT PAGE HERO
+============================== */
+
+.about-hero {
+    padding: 48px 0 0;
+}
+
+.about-banner {
+    background-color: var(--secondary);
+    border-radius: var(--radius);
+    padding: 56px 32px;
+    text-align: center;
+}
+
+.about-banner h1 {
+    font-size: clamp(32px, 4vw, 48px);
+    margin-bottom: 20px;
+}
+
+.about-banner p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: var(--text);
+    font-size: 17px;
+}
+
+/* ==============================
+   19. ABOUT STORY
+============================== */
+
+.about-story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    align-items: center;
+    gap: 48px;
+}
+
+.about-visual {
+    background-color: var(--primary);
+    color: var(--secondary);
+    padding: 48px 24px;
+    border-radius: var(--radius);
+    text-align: center;
+}
+
+.about-visual svg {
+    display: block;
+    width: 160px;
+    max-width: 75%;
+    margin: 0 auto 28px;
+}
+
+.about-visual h2 {
+    color: #FFFFFF;
+    font-size: 23px;
+}
+
+.about-story-content p {
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.about-story-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* ==============================
+   20. MISSION AND VISION
+============================== */
+
+.about-values-section {
+    background-color: #EDF1EC;
+}
+
+.about-two-column {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.about-value-card {
+    padding: 32px;
+}
+
+.about-value-card h3 {
+    font-size: 24px;
+    margin-bottom: 16px;
+}
+
+.about-value-card p {
+    color: var(--muted);
+    margin-bottom: 0;
+}
+
+/* ==============================
+   21. ACCOMMODATION OPTIONS
+============================== */
+
+.about-option-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 32px;
+}
+
+.about-option-card h3 {
+    font-size: 24px;
+    margin-bottom: 16px;
+}
+
+.about-option-card p {
+    color: var(--muted);
+    margin-bottom: 24px;
+    flex: 1;
+}
+
+/* ==============================
+   22. LOCATION SECTION
+============================== */
+
+.about-location-section {
+    background-color: #EDF1EC;
+}
+
+.about-location-card {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 40px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+.about-location-card h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.about-location-card p {
+    color: var(--muted);
+}
+
+.about-location-card .btn {
+    margin-top: 8px;
+}
+
+/* ==============================
+   23. ABOUT PAGE RESPONSIVENESS
+============================== */
+
+@media (max-width: 768px) {
+
+    .about-hero {
+        padding-top: 24px;
+    }
+
+    .about-banner {
+        padding: 36px 20px;
+    }
+
+    .about-banner h1 {
+        font-size: 32px;
+    }
+
+    .about-banner p {
+        font-size: 15px;
+    }
+
+    .about-story-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .about-visual {
+        padding: 30px 20px;
+    }
+
+    .about-visual svg {
+        width: 120px;
+    }
+
+    .about-visual h2 {
+        font-size: 20px;
+    }
+
+    .about-story-content p {
+        font-size: 15px;
+    }
+
+    .about-two-column {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .about-value-card,
+    .about-option-card {
+        padding: 24px;
+    }
+
+    .about-option-card .btn {
+        width: 100%;
+    }
+
+    .about-location-card {
+        padding: 24px 20px;
+    }
+
+    .about-location-card h2 {
+        font-size: 26px;
+    }
+
+    .about-location-card .btn {
+        width: 100%;
+    }
+}

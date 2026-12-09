@@ -10,7 +10,7 @@
                 </span>
 
                 <span class="brand-tagline">
-                    Your Home Away from Home
+                    Far From Home, Close to Matt Cogo
                 </span>
             </div>
         </a>
