@@ -30,10 +30,18 @@
     <main id="main-content" class="main-content">
 
         @if (session('success'))
-            <div class="container flash-container">
+        <div class="container flash-container">
                 <div class="alert alert-success" role="status">
                     {{ session('success') }}
                 </div>
+            </div>
+        @endif
+       
+        @if (session('error'))
+        <div class="container flash-container">
+            <div class="alert alert-error" role="alert">
+                {{ session('error') }}
+               </div>
             </div>
         @endif
 
