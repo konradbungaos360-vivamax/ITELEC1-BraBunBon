@@ -270,18 +270,10 @@
                     </p>
 
                     <!-- Submit Button -->
-                    <button type="submit"
-                            class="btn btn-primary reservation-submit"
-                            disabled>
-
-                        Submit Reservation Request
-
-                    </button>
-
-                    <small class="reservation-field-note">
-                        Reservation submission will be enabled
-                        after backend integration.
-                    </small>
+                   <button type="submit"
+                       class="btn btn-primary reservation-submit">
+                       Submit Reservation Request
+                   </button>
 
                     <a href="{{ route('accommodations.index') }}"
                        class="btn btn-outline reservation-back">

@@ -13,14 +13,41 @@
 
             <div class="card">
 
+                @if (session()->has('last_reservation_reference'))
+
+                    <div class="alert alert-success"
+                         role="status">
+
+                        Your latest reservation reference
+                        has been remembered.
+
+                    </div>
+
+                    <p>Latest Reservation Reference:</p>
+
+                    <strong>
+                        {{ session('last_reservation_reference') }}
+                    </strong>
+
+                @else
+
+                    <p>
+                        No reservation reference has been
+                        remembered in this browser session.
+                    </p>
+
+                @endif
+
                 <p>
-                    Reservation tracking will be implemented
-                    in a succeeding development step.
+                    The complete reservation tracking form
+                    will be implemented in the next step.
                 </p>
 
                 <a href="{{ route('accommodations.index') }}"
                    class="btn btn-primary">
+
                     Browse Accommodations
+
                 </a>
 
             </div>

@@ -220,11 +220,22 @@ try {
 
 }
 
-// Temporarily redirect to the reservation status page
-return redirect()->route(
-    'reservations.show',
-    ['reference' => $reservation->reference_no]
+// Remember the latest successful reservation
+$request->session()->put(
+    'last_reservation_reference',
+    $reservation->reference_no
 );
+
+// Redirect with a success flash notification
+return redirect()
+    ->route('reservations.show', [
+        'reference' => $reservation->reference_no,
+    ])
+    ->with(
+        'success',
+        'Your reservation request has been submitted successfully. Please keep your reference number for tracking.'
+    );
+    
 }
 
     // Display the reservation tracking form
