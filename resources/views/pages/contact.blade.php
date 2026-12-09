@@ -94,8 +94,8 @@
                 </p>
 
                 <form method="POST"
-                      action="{{ url('/contact') }}"
-                      class="contact-form">
+                 action="{{ route('contact.store') }}"
+                 class="contact-form">
 
                     @csrf
 
@@ -163,6 +163,7 @@
                                   name="message"
                                   rows="6"
                                   maxlength="2000"
+                                  minlength="10"
                                   placeholder="How can we help you?"
                                   class="@error('message') input-error @enderror"
                                   required>{{ old('message') }}</textarea>
@@ -181,17 +182,15 @@
                     </p>
 
                     <button type="submit"
-                            class="btn btn-primary contact-submit"
-                            disabled>
+                    class="btn btn-primary contact-submit">
+                    Send Message
+                    </button>
 
                         Send Message
 
                     </button>
 
-                    <small class="contact-form-note">
-                        Message submission will be enabled
-                        once backend integration is completed.
-                    </small>
+                    
 
                 </form>
 
