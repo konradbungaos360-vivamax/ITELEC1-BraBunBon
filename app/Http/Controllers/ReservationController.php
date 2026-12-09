@@ -2,13 +2,22 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
+use RuntimeException;
+use Throwable;
 use App\Models\Accommodation;
 use Illuminate\Http\Request;
 
 class ReservationController extends Controller
 {
-    // Display the reservation request form
-    public function create(Accommodation $accommodation)
+        private function newReferenceNumber(): string
+    {
+        return 'BBB-' . strtoupper(bin2hex(random_bytes(10)));
+    }
+
+   // Display the reservation request form
+   public function create(Accommodation $accommodation)
     {
         $accommodation->load('category');
 
@@ -110,12 +119,112 @@ class ReservationController extends Controller
 
     ]);
 
-    // Temporary response until the transaction is implemented
+    // Save the reservation and update vacancies together
+try {
+
+    $reservation = DB::transaction(function () use (
+        $validated,
+        $accommodation
+    ) {
+
+        // Lock the selected accommodation record
+        $lockedAccommodation = Accommodation::query()
+            ->whereKey($accommodation->id)
+            ->lockForUpdate()
+            ->firstOrFail();
+
+        // Check the latest vacancy count
+        if ($lockedAccommodation->vacancies <= 0) {
+
+            throw ValidationException::withMessages([
+                'accommodation' =>
+                    'This accommodation has no available spaces.',
+            ]);
+
+        } 
+
+        // Create a new Pending reservation
+        $reservation = $lockedAccommodation
+            ->reservations()
+            ->create([
+
+                'reference_no' =>
+                    $this->newReferenceNumber(),
+
+                'student_name' =>
+                    $validated['student_name'],
+
+                'email' =>
+                    $validated['email'],
+
+                'contact_number' =>
+                    $validated['contact_number'],
+
+                'move_in_date' =>
+                    $validated['move_in_date'],
+
+                'status' => 'Pending',
+
+            ]);
+
+        // Ensure that the reservation was saved
+        if (!$reservation->exists) {
+
+            throw new RuntimeException(
+                'Reservation creation failed.'
+            );
+
+        }
+
+        // Hold one available space
+        $updated = $lockedAccommodation
+            ->decrement('vacancies');
+
+        // Ensure that the vacancy update succeeded
+        if ($updated !== 1) {
+
+            throw new RuntimeException(
+                'Vacancy update failed.'
+            );
+
+        }
+
+        return $reservation;
+
+    });
+
+    } catch (ValidationException $exception) {
+
+    // Handle accommodations that are no longer available
+    return redirect()
+        ->route('accommodations.index')
+        ->with(
+            'error',
+            $exception->errors()['accommodation'][0]
+                ?? 'The selected accommodation is unavailable.'
+        );
+
+} catch (Throwable $exception) {
+
+    // Record technical details in Laravel's logs
+    report($exception);
+
+    // Return a user-friendly error without exposing details
     return redirect()
         ->route('reservations.create', $accommodation)
         ->withInput($validated)
-        ->with('error', 'Validation passed. Reservation saving is not yet enabled.');
+        ->with(
+            'error',
+            'Unable to save your reservation. Please try again.'
+        );
 
+}
+
+// Temporarily redirect to the reservation status page
+return redirect()->route(
+    'reservations.show',
+    ['reference' => $reservation->reference_no]
+);
 }
 
     // Display the reservation tracking form
