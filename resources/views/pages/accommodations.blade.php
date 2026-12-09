@@ -30,7 +30,80 @@
     <!-- Accommodation Catalog -->
     <section class="section catalog-section">
         <div class="container">
+<!-- Search and Category Filter -->
+<form method="GET"
+      action="{{ route('accommodations.index') }}"
+      class="catalog-filter">
 
+    <div class="filter-field">
+
+        <label for="search">
+            Search Accommodations
+        </label>
+
+        <input type="search"
+               id="search"
+               name="search"
+               maxlength="150"
+               value="{{ old('search', $search) }}"
+               placeholder="Enter accommodation name...">
+
+        @error('search')
+            <small class="filter-error">
+                {{ $message }}
+            </small>
+        @enderror
+
+    </div>
+
+    <div class="filter-field">
+
+        <label for="category">
+            Category
+        </label>
+
+        <select name="category" id="category">
+
+            <option value="">
+                All Categories
+            </option>
+
+            @foreach ($categories as $item)
+
+                <option value="{{ $item->id }}"
+                    @selected((string) old('category', $category) === (string) $item->id)>
+
+                    {{ $item->name }}
+
+                </option>
+
+            @endforeach
+
+        </select>
+
+        @error('category')
+            <small class="filter-error">
+                {{ $message }}
+            </small>
+        @enderror
+
+    </div>
+
+    <div class="filter-actions">
+
+        <button type="submit"
+                class="btn btn-primary">
+            Search
+        </button>
+
+        <a href="{{ route('accommodations.index') }}"
+           class="btn btn-outline">
+            Reset
+        </a>
+
+    </div>
+
+</form>
             <div class="catalog-heading">
 
                 <div>
@@ -174,8 +247,9 @@
                         <h3>No Accommodations Found</h3>
 
                         <p>
-                            There are no accommodations to
-                            display at the moment.
+                            No accommodations match your search
+                            or selected category. Try another
+                            keyword or reset the filters.
                         </p>
 
                         <a href="{{ route('accommodations.index') }}"

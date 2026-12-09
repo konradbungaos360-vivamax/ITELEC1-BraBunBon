@@ -1173,3 +1173,107 @@ button, input, select, textarea {
         width: 100%;
     }
 }
+
+/* ==============================
+   30. CATALOG SEARCH AND FILTER
+============================== */
+
+.catalog-filter {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 2fr)
+        minmax(0, 1fr)
+        auto;
+    align-items: end;
+    gap: 16px;
+    padding: 24px;
+    margin-bottom: 32px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.filter-field label {
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.filter-field input,
+.filter-field select {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--surface);
+    color: var(--text);
+}
+
+.filter-field input:focus,
+.filter-field select:focus {
+    border-color: var(--primary);
+    outline: 2px solid var(--secondary);
+}
+
+.filter-field input::placeholder {
+    color: var(--muted);
+}
+
+.filter-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.filter-actions .btn {
+    min-height: 48px;
+    white-space: nowrap;
+}
+
+.filter-error {
+    color: var(--error);
+    font-size: 13px;
+}
+
+/* ==============================
+   31. RESPONSIVE CATALOG FILTER
+============================== */
+
+@media (max-width: 992px) {
+
+    .catalog-filter {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .filter-actions {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .catalog-filter {
+        grid-template-columns: 1fr;
+        padding: 18px;
+        gap: 16px;
+    }
+
+    .filter-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .filter-actions .btn {
+        width: 100%;
+        padding: 12px 16px;
+    }
+} 
