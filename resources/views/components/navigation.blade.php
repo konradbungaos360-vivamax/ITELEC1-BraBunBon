@@ -30,9 +30,16 @@
             </li>
 
             <li>
-                <a href="{{ url('/accommodations') }}"
-                   class="{{ request()->is('accommodations') ? 'active' : '' }}">
+                <a href="{{ route('accommodations.index') }}"
+                   class="{{ request()->is('accommodations', 'accommodations/*') ? 'active' : '' }}">
                     Accommodations
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ route('reservations.track') }}"
+                   class="{{ request()->is('reservations/*') ? 'active' : '' }}">
+                    Track Reservation
                 </a>
             </li>
 

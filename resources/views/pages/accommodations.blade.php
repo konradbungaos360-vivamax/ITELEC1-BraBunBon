@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('title', 'Accommodations')
@@ -30,80 +31,82 @@
     <!-- Accommodation Catalog -->
     <section class="section catalog-section">
         <div class="container">
-<!-- Search and Category Filter -->
-<form method="GET"
-      action="{{ route('accommodations.index') }}"
-      class="catalog-filter">
 
-    <div class="filter-field">
+            <!-- Search and Category Filter -->
+            <form method="GET"
+                  action="{{ route('accommodations.index') }}"
+                  class="catalog-filter">
 
-        <label for="search">
-            Search Accommodations
-        </label>
+                <div class="filter-field">
 
-        <input type="search"
-               id="search"
-               name="search"
-               maxlength="150"
-               value="{{ old('search', $search) }}"
-               placeholder="Enter accommodation name...">
+                    <label for="search">
+                        Search Accommodations
+                    </label>
 
-        @error('search')
-            <small class="filter-error">
-                {{ $message }}
-            </small>
-        @enderror
+                    <input type="search"
+                           id="search"
+                           name="search"
+                           maxlength="150"
+                           value="{{ old('search', $search) }}"
+                           placeholder="Enter accommodation name...">
 
-    </div>
+                    @error('search')
+                        <small class="filter-error">
+                            {{ $message }}
+                        </small>
+                    @enderror
 
-    <div class="filter-field">
+                </div>
 
-        <label for="category">
-            Category
-        </label>
+                <div class="filter-field">
 
-        <select name="category" id="category">
+                    <label for="category">
+                        Category
+                    </label>
 
-            <option value="">
-                All Categories
-            </option>
+                    <select name="category" id="category">
 
-            @foreach ($categories as $item)
+                        <option value="">
+                            All Categories
+                        </option>
 
-                <option value="{{ $item->id }}"
-                    @selected((string) old('category', $category) === (string) $item->id)>
+                        @foreach ($categories as $item)
 
-                    {{ $item->name }}
+                            <option value="{{ $item->id }}"
+                                @selected((string) old('category', $category) === (string) $item->id)>
 
-                </option>
+                                {{ $item->name }}
 
-            @endforeach
+                            </option>
 
-        </select>
+                        @endforeach
 
-        @error('category')
-            <small class="filter-error">
-                {{ $message }}
-            </small>
-        @enderror
+                    </select>
 
-    </div>
+                    @error('category')
+                        <small class="filter-error">
+                            {{ $message }}
+                        </small>
+                    @enderror
 
-    <div class="filter-actions">
+                </div>
 
-        <button type="submit"
-                class="btn btn-primary">
-            Search
-        </button>
+                <div class="filter-actions">
 
-        <a href="{{ route('accommodations.index') }}"
-           class="btn btn-outline">
-            Reset
-        </a>
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Search
+                    </button>
 
-    </div>
+                    <a href="{{ route('accommodations.index') }}"
+                       class="btn btn-outline">
+                        Reset
+                    </a>
 
-</form>
+                </div>
+
+            </form>
+
             <div class="catalog-heading">
 
                 <div>
@@ -231,12 +234,38 @@
 
                         @endif
 
-                        <a href="{{ route('contact.create') }}"
-                           class="btn btn-outline accommodation-button">
+                        <!-- Accommodation Actions -->
+                        <div class="room-reservation-actions">
 
-                            Send Inquiry
+                            @if ($accommodation->vacancies > 0)
 
-                        </a>
+                                <a href="{{ route('reservations.create', $accommodation) }}"
+                                   class="btn btn-primary">
+
+                                    Request Reservation
+
+                                </a>
+
+                            @else
+
+                                <button type="button"
+                                        class="btn btn-unavailable"
+                                        disabled>
+
+                                    Unavailable
+
+                                </button>
+
+                            @endif
+
+                            <a href="{{ route('contact.create') }}"
+                               class="btn btn-outline">
+
+                                Send Inquiry
+
+                            </a>
+
+                        </div>
 
                     </article>
 

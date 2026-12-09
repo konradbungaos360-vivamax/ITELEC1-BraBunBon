@@ -35,6 +35,12 @@
                         Contact Us
                     </a>
                 </li>
+
+                <li>
+                    <a href="{{ route('reservations.track') }}">
+                        Track Reservation
+                    </a>
+                </li>
             </ul>
         </div>
 

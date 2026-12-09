@@ -183,8 +183,6 @@
 
                     <button type="submit"
                     class="btn btn-primary contact-submit">
-                    Send Message
-                    </button>
 
                         Send Message
 
