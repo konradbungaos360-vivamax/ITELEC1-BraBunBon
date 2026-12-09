@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Reservation;
+use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use RuntimeException;
@@ -235,29 +237,127 @@ return redirect()
         'success',
         'Your reservation request has been submitted successfully. Please keep your reference number for tracking.'
     );
-    
+
 }
 
     // Display the reservation tracking form
     public function track()
     {
-        return view('reservations.track');
+        return response()
+            ->view('reservations.track')
+            ->header('Cache-Control', 'no-store')
+            ->header('Referrer-Policy', 'no-referrer');
     }
 
     // Process a reservation reference lookup
-    public function lookup(Request $request)
-    {
-        // Reference lookup will be implemented in Step 4.11.
+   public function lookup(Request $request)
+{
+    // Normalize the submitted reference number
+    if (is_string($request->input('reference_no'))) {
 
-        abort(501, 'Reservation tracking is not yet available.');
+        $request->merge([
+            'reference_no' => strtoupper(
+                trim($request->input('reference_no'))
+            ),
+        ]);
+
     }
+
+    // Validate the reference number
+    $validated = $request->validate([
+
+        'reference_no' => [
+            'bail',
+            'required',
+            'string',
+            'regex:/\ABBB-[A-F0-9]{20}\z/',
+        ],
+
+    ], [
+
+        'reference_no.required' =>
+            'Please enter your reservation reference number.',
+
+        'reference_no.string' =>
+            'Please enter a valid reservation reference number.',
+
+        'reference_no.regex' =>
+            'Please enter a valid reservation reference number.',
+
+    ]);
+
+    // Find the corresponding reservation
+    $reservation = Reservation::where(
+        'reference_no',
+        $validated['reference_no']
+    )->first();
+
+    // Handle references that do not exist
+    if (!$reservation) {
+
+        return redirect()
+            ->route('reservations.track')
+            ->withErrors([
+                'reference_no' =>
+                    'No reservation was found with that reference number.',
+            ])
+            ->withInput();
+
+    }
+
+    // Redirect to the actual reservation status page
+    return redirect()->route(
+        'reservations.show',
+        ['reference' => $reservation->reference_no]
+    );
+}
 
     // Display the reservation status page
     public function show(string $reference)
-    {
-        // Actual reservation retrieval will be implemented
-        // in Step 4.11.
+{
+    // Reject invalid reference formats
+    abort_unless(
+        preg_match('/\ABBB-[A-F0-9]{20}\z/', $reference),
+        404
+    );
 
-        return view('reservations.show', compact('reference'));
+    // Retrieve the reservation and related information
+    $reservation = Reservation::with([
+        'accommodation.category',
+    ])
+        ->where('reference_no', $reference)
+        ->firstOrFail();
+
+    // Mask the student's name for privacy
+    $nameParts = preg_split(
+        '/\s+/u',
+        trim($reservation->student_name),
+        -1,
+        PREG_SPLIT_NO_EMPTY
+    );
+
+    if (count($nameParts) > 1) {
+
+        $studentLabel = $nameParts[0] . ' ' .
+            Str::substr(end($nameParts), 0, 1) . '.';
+
+    } else {
+
+        $studentLabel = Str::substr(
+            $reservation->student_name,
+            0,
+            1
+        ) . '***';
+
     }
+
+    return response()
+        ->view('reservations.show', compact(
+            'reservation',
+            'reference',
+            'studentLabel'
+        ))
+        ->header('Cache-Control', 'no-store')
+        ->header('Referrer-Policy', 'no-referrer');
+}
 }
