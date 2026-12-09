@@ -3,7 +3,7 @@
 ## Group Name: BraBunBon
 
 ### Members and Roles
-ge
+
 | Member | Role |
 |---|---|
 | Branzuela, Jim Louise P. | Frontend and Blade Developer |
