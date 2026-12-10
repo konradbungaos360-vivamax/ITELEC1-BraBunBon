@@ -7,6 +7,11 @@ use App\Models\Accommodation;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
+use RuntimeException;
+use Throwable;
 
 class AccommodationController extends Controller
 {
@@ -227,19 +232,256 @@ class AccommodationController extends Controller
     // Display the edit form.
     public function edit(Accommodation $accommodation)
     {
-        return view('admin.foundation', [
-            'title' => 'Edit Accommodation',
-            'description' => $accommodation->name,
-        ]);
+        // Retrieve available categories.
+        $categories = Category::orderBy('name')
+            ->get(['id', 'name']);
+
+        // Retrieve the category and reservation count.
+        $accommodation->load('category');
+        $accommodation->loadCount('reservations');
+
+        // Calculate currently allocated spaces.
+        $allocatedSpaces =
+            $accommodation->capacity -
+            $accommodation->vacancies;
+
+        return view('admin.accommodations.edit', compact(
+            'accommodation',
+            'categories',
+            'allocatedSpaces'
+        ));
     }
+
 
     // Update an accommodation.
     public function update(
         Request $request,
         Accommodation $accommodation
     ) {
-        abort(501, 'Accommodation updating is not yet implemented.');
+        // Validate updated accommodation information.
+        $validated = $request->validate([
+
+            'name' => [
+                'bail',
+                'required',
+                'string',
+                'max:150',
+                Rule::unique('accommodations', 'name')
+                    ->ignore($accommodation->id),
+            ],
+
+            'category_id' => [
+                'bail',
+                'required',
+                'integer',
+                'exists:categories,id',
+            ],
+
+            'description' => [
+                'bail',
+                'required',
+                'string',
+                'max:1000',
+            ],
+
+            'rental_rate' => [
+                'bail',
+                'required',
+                'numeric',
+                'decimal:0,2',
+                'min:0.01',
+                'max:99999999.99',
+            ],
+
+            'capacity' => [
+                'bail',
+                'required',
+                'integer',
+                'min:1',
+                'max:1000',
+            ],
+
+        ], [
+
+            'name.required' =>
+                'Please enter the accommodation name.',
+
+            'name.max' =>
+                'The accommodation name must not exceed 150 characters.',
+
+            'name.unique' =>
+                'An accommodation with this name already exists.',
+
+            'category_id.required' =>
+                'Please select an accommodation category.',
+
+            'category_id.exists' =>
+                'Please select a valid accommodation category.',
+
+            'description.required' =>
+                'Please enter an accommodation description.',
+
+            'description.max' =>
+                'The accommodation description is too long.',
+
+            'rental_rate.required' =>
+                'Please enter the monthly rental rate.',
+
+            'rental_rate.numeric' =>
+                'The monthly rental rate must be a valid number.',
+
+            'rental_rate.decimal' =>
+                'The monthly rental rate must have at most two decimal places.',
+
+            'rental_rate.min' =>
+                'The monthly rental rate must be greater than zero.',
+
+            'rental_rate.max' =>
+                'The monthly rental rate exceeds the allowed amount.',
+
+            'capacity.required' =>
+                'Please enter the accommodation capacity.',
+
+            'capacity.integer' =>
+                'The accommodation capacity must be a whole number.',
+
+            'capacity.min' =>
+                'The accommodation capacity must be at least one.',
+
+            'capacity.max' =>
+                'The accommodation capacity must not exceed 1000.',
+
+        ]);
+
+        try {
+
+            DB::transaction(function () use (
+                $validated,
+                $accommodation
+            ) {
+
+                // Lock the latest accommodation record.
+                $lockedAccommodation = Accommodation::query()
+                    ->whereKey($accommodation->id)
+                    ->lockForUpdate()
+                    ->firstOrFail();
+
+                // Verify existing inventory consistency.
+                if (
+                    $lockedAccommodation->vacancies < 0 ||
+                    $lockedAccommodation->vacancies >
+                        $lockedAccommodation->capacity ||
+                    $lockedAccommodation->capacity < 1
+                ) {
+                    throw ValidationException::withMessages([
+                        'capacity' =>
+                            'Existing accommodation capacity or vacancies are inconsistent.',
+                    ]);
+                }
+
+                // Calculate currently allocated spaces.
+                $allocatedSpaces =
+                    $lockedAccommodation->capacity -
+                    $lockedAccommodation->vacancies;
+
+                $newCapacity = (int) $validated['capacity'];
+
+                // Prevent capacity from becoming smaller
+                // than the number of allocated spaces.
+                if ($newCapacity < $allocatedSpaces) {
+
+                    throw ValidationException::withMessages([
+                        'capacity' =>
+                            'Capacity cannot be lower than the number of allocated spaces (' .
+                            $allocatedSpaces . ').',
+                    ]);
+
+                }
+
+                // Protect the category of accommodations
+                // that already have reservation history.
+                if (
+                    (int) $validated['category_id'] !==
+                        (int) $lockedAccommodation->category_id &&
+                    $lockedAccommodation->reservations()->exists()
+                ) {
+
+                    throw ValidationException::withMessages([
+                        'category_id' =>
+                            'The category cannot be changed because this accommodation has reservation history.',
+                    ]);
+
+                }
+
+                // Recalculate available vacancies.
+                $newVacancies =
+                    $newCapacity - $allocatedSpaces;
+
+                // Update accommodation information.
+                $updated = $lockedAccommodation->update([
+
+                    'name' =>
+                        $validated['name'],
+
+                    'category_id' =>
+                        $validated['category_id'],
+
+                    'description' =>
+                        $validated['description'],
+
+                    'rental_rate' =>
+                        $validated['rental_rate'],
+
+                    'capacity' =>
+                        $newCapacity,
+
+                    'vacancies' =>
+                        $newVacancies,
+
+                ]);
+
+                if (!$updated) {
+
+                    throw new RuntimeException(
+                        'Accommodation update failed.'
+                    );
+
+                }
+
+            });
+
+        } catch (ValidationException $exception) {
+
+            // Allow Laravel to display validation errors
+            // and preserve previously entered information.
+            throw $exception;
+
+        } catch (Throwable $exception) {
+
+            report($exception);
+
+            return redirect()
+                ->route(
+                    'admin.accommodations.edit',
+                    $accommodation
+                )
+                ->withInput($validated)
+                ->with(
+                    'error',
+                    'Unable to update the accommodation. Please try again.'
+                );
+
+        }
+
+        // Redirect with a success flash notification.
+        return redirect()
+            ->route('admin.accommodations.index')
+            ->with(
+                'success',
+                'Accommodation updated successfully.'
+            );
     }
+
 
     // Delete an accommodation.
     public function destroy(Accommodation $accommodation)

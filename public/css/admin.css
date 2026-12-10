@@ -859,3 +859,88 @@
     }
 }
 
+
+/* ========================================
+   ADMIN ACCOMMODATION EDIT PAGE
+   ======================================== */
+
+.admin-edit-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.admin-edit-stat {
+    background: #E9EFE8;
+    border: 1px solid var(--admin-border);
+    border-radius: 10px;
+    padding: 18px;
+}
+
+.admin-edit-stat small {
+    display: block;
+    color: var(--admin-muted);
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.admin-edit-stat strong {
+    display: block;
+    color: var(--admin-primary);
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.admin-reservation-summary {
+    margin: 18px 0 0;
+    color: var(--admin-muted);
+    font-size: 13px;
+}
+
+.admin-reservation-summary strong {
+    color: var(--admin-primary);
+}
+
+.admin-edit-warning {
+    background: #FEF3C7;
+    border-left: 4px solid #D97706;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 20px 0;
+}
+
+.admin-edit-warning strong {
+    color: #92400E;
+    font-size: 14px;
+}
+
+.admin-edit-warning p {
+    margin: 8px 0 0;
+    color: #92400E;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+
+    .admin-edit-summary {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .admin-edit-stat {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .admin-edit-stat small {
+        margin-bottom: 0;
+    }
+
+    .admin-edit-stat strong {
+        font-size: 24px;
+    }
+}
+
