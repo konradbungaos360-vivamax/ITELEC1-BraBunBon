@@ -229,7 +229,7 @@
                         @else
 
                             <div class="availability-status unavailable">
-                                Fully Occupied
+                                No Available Spaces
                             </div>
 
                         @endif
