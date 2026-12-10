@@ -300,7 +300,8 @@
                 'admin.reservations.update-status',
                 $reservation
             ) }}"
-            class="admin-management-form">
+            class="admin-management-form"
+            onsubmit="return confirm('Are you sure you want to update this reservation status? Please review your selection before proceeding.');">
 
             @csrf
 
@@ -372,25 +373,12 @@
 
             </div>
 
-            {{-- TEMPORARY DEVELOPMENT NOTICE --}}
-
-            <div class="admin-edit-warning">
-
-                <strong>Status Updates Coming Next</strong>
-
-                <p>
-                    Status-changing transactions will be
-                    enabled during the next implementation step.
-                </p>
-
-            </div>
-
             <div class="admin-form-actions">
 
                 <button
+                    
                     type="submit"
-                    class="admin-btn"
-                    disabled>
+                    class="admin-btn">
 
                     Update Status
 
