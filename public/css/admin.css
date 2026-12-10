@@ -994,3 +994,166 @@
         flex-wrap: nowrap;
     }
 }
+
+
+/* ========================================
+   ADMIN RESERVATION MANAGEMENT
+   ======================================== */
+
+.admin-reservation-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.admin-reservation-filter {
+    grid-template-columns: 2fr 1fr;
+}
+
+.admin-reservation-table {
+    min-width: 1000px;
+}
+
+.admin-reservation-table td {
+    vertical-align: middle;
+}
+
+.admin-reference {
+    display: inline-block;
+    color: var(--admin-primary);
+    font-family: monospace;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.admin-date {
+    white-space: nowrap;
+}
+
+/* RESERVATION DETAILS */
+
+.admin-reference-box {
+    background: #E9EFE8;
+    border: 1px solid var(--admin-border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.admin-reference-box small {
+    display: block;
+    color: var(--admin-muted);
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.admin-reference-box strong {
+    color: var(--admin-primary);
+    font-family: monospace;
+    font-size: clamp(14px, 2vw, 19px);
+    overflow-wrap: anywhere;
+}
+
+.admin-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.admin-detail-item {
+    padding: 15px;
+    background: var(--admin-background);
+    border-radius: 8px;
+    min-width: 0;
+}
+
+.admin-detail-item small {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--admin-muted);
+    font-size: 12px;
+}
+
+.admin-detail-item strong {
+    color: var(--admin-primary);
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.admin-description-box {
+    margin: 22px 0;
+    padding: 16px;
+    background: var(--admin-background);
+    border-radius: 8px;
+}
+
+.admin-description-box small {
+    color: var(--admin-muted);
+    font-size: 12px;
+}
+
+.admin-description-box p {
+    margin: 8px 0 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--admin-text);
+    overflow-wrap: anywhere;
+}
+
+/* RESERVATION STATUS MANAGEMENT */
+
+.admin-current-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: var(--admin-background);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 24px;
+}
+
+.admin-current-status strong {
+    color: var(--admin-primary);
+    font-size: 14px;
+}
+
+/* RESPONSIVE RESERVATION PAGES */
+
+@media (max-width: 900px) {
+
+    .admin-reservation-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-reservation-filter {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .admin-reservation-filter .admin-form-group {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .admin-reservation-stats {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .admin-detail-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .admin-reference-box {
+        padding: 15px;
+    }
+
+    .admin-detail-item {
+        padding: 14px;
+    }
+
+    .admin-current-status {
+        padding: 14px;
+    }
+}
