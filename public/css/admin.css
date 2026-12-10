@@ -1,0 +1,601 @@
+
+/* ========================================
+   BRABUNBON ADMINISTRATION DESIGN SYSTEM
+   ======================================== */
+
+.admin-ui,
+.admin-login-page {
+    --admin-primary: #244C3D;
+    --admin-secondary: #DCE8DF;
+    --admin-background: #F7F5EF;
+    --admin-surface: #FFFFFF;
+    --admin-text: #1F2937;
+    --admin-muted: #64748B;
+    --admin-border: #DCE3DD;
+    color: var(--admin-text);
+}
+
+.admin-ui *,
+.admin-login-page * {
+    box-sizing: border-box;
+}
+
+.admin-ui {
+    max-width: 1440px;
+    margin: 30px auto;
+    background: var(--admin-background);
+    border: 1px solid var(--admin-border);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+/* ADMIN HEADER */
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background: var(--admin-primary);
+    color: white;
+    padding: 20px 26px;
+}
+
+.admin-brand,
+.admin-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-brand-icon,
+.admin-user-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: var(--admin-secondary);
+    color: var(--admin-primary);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.admin-brand h2 {
+    color: white;
+    margin: 0;
+    font-size: 21px;
+}
+
+.admin-brand p,
+.admin-user small {
+    display: block;
+    margin: 3px 0 0;
+    color: #DCE8DF;
+    font-size: 12px;
+}
+
+.admin-user strong {
+    color: white;
+    font-size: 14px;
+}
+
+/* ADMIN LAYOUT */
+
+.admin-shell {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    min-height: 600px;
+}
+
+.admin-sidebar {
+    background: #E9EFE8;
+    padding: 24px 15px;
+    border-right: 1px solid var(--admin-border);
+}
+
+.admin-sidebar-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--admin-muted);
+    margin: 0 10px 12px;
+}
+
+.admin-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.admin-nav-link {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 5px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--admin-primary);
+    text-decoration: none;
+    text-align: left;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.admin-nav-link:hover,
+.admin-nav-link.active {
+    background: #CEDFD3;
+    color: var(--admin-primary);
+}
+
+.admin-sidebar-divider {
+    height: 1px;
+    background: #CBD8CE;
+    margin: 24px 8px;
+}
+
+.admin-logout {
+    color: #B91C1C;
+}
+
+.admin-logout:hover {
+    color: #991B1B;
+    background: #FEE2E2;
+}
+
+.admin-main {
+    min-width: 0;
+    padding: 30px;
+}
+
+.admin-page-heading {
+    margin-bottom: 25px;
+}
+
+.admin-page-heading h1 {
+    color: var(--admin-primary);
+    font-size: clamp(24px, 3vw, 32px);
+    margin: 0 0 8px;
+}
+
+.admin-page-heading p {
+    margin: 0;
+    color: var(--admin-muted);
+}
+
+/* DASHBOARD STATISTICS */
+
+.admin-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.admin-stat-card {
+    background: var(--admin-surface);
+    border: 1px solid var(--admin-border);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.admin-stat-card p {
+    font-size: 13px;
+    color: var(--admin-muted);
+    margin: 0;
+}
+
+.admin-stat-card h2 {
+    color: var(--admin-primary);
+    font-size: 34px;
+    margin: 10px 0;
+}
+
+.admin-stat-card small {
+    color: var(--admin-muted);
+    font-size: 12px;
+}
+
+/* REUSABLE CONTENT CARDS */
+
+.admin-card {
+    background: var(--admin-surface);
+    border: 1px solid var(--admin-border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.admin-card h2 {
+    color: var(--admin-primary);
+    font-size: 20px;
+    margin: 0 0 8px;
+}
+
+.admin-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.admin-card-heading p {
+    color: var(--admin-muted);
+    font-size: 14px;
+    margin: 0;
+}
+
+/* MANAGEMENT TABLES */
+
+.admin-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 500px;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--admin-border);
+    font-size: 14px;
+}
+
+.admin-table th {
+    background: #F0F4F0;
+    color: var(--admin-primary);
+    font-weight: 600;
+}
+
+.admin-table tbody tr:hover {
+    background: #F7FAF7;
+}
+
+.admin-table .admin-empty {
+    text-align: center;
+    padding: 30px;
+    color: var(--admin-muted);
+}
+
+/* BUTTONS */
+
+.admin-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 18px;
+    background: var(--admin-primary);
+    border: 1px solid var(--admin-primary);
+    border-radius: 8px;
+    color: white;
+    text-decoration: none;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.admin-btn:hover {
+    background: #19392D;
+    color: white;
+}
+
+.admin-btn-outline {
+    background: white;
+    color: var(--admin-primary);
+}
+
+.admin-btn-outline:hover {
+    background: var(--admin-secondary);
+    color: var(--admin-primary);
+}
+
+.admin-btn-danger {
+    background: #B91C1C;
+    border-color: #B91C1C;
+}
+
+.admin-btn-danger:hover {
+    background: #991B1B;
+}
+
+.admin-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.admin-quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* RESERVATION STATUS LABELS */
+
+.admin-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-pending {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.status-approved {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+.status-rejected {
+    background: #FEE2E2;
+    color: #991B1B;
+}
+
+.status-cancelled {
+    background: #E5E7EB;
+    color: #374151;
+}
+
+.status-completed {
+    background: #DBEAFE;
+    color: #1E40AF;
+}
+
+/* REUSABLE ADMIN FORMS */
+
+.admin-form-group {
+    margin-bottom: 20px;
+}
+
+.admin-form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--admin-text);
+}
+
+.admin-input {
+    width: 100%;
+    padding: 12px 14px;
+    background: white;
+    border: 1px solid #CBD5CE;
+    border-radius: 8px;
+    color: var(--admin-text);
+    font: inherit;
+    font-size: 14px;
+}
+
+.admin-input:focus {
+    outline: 2px solid #A8C7B1;
+    border-color: var(--admin-primary);
+}
+
+.admin-input.invalid {
+    border-color: #DC2626;
+}
+
+.admin-field-error {
+    display: block;
+    margin-top: 6px;
+    color: #B91C1C;
+    font-size: 13px;
+}
+
+.admin-ui a:focus-visible,
+.admin-ui button:focus-visible,
+.admin-login-page a:focus-visible,
+.admin-login-page button:focus-visible {
+    outline: 3px solid #769E85;
+    outline-offset: 3px;
+}
+
+/* ADMIN LOGIN */
+
+.admin-login-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+    min-height: 560px;
+    background: var(--admin-background);
+}
+
+.admin-login-card {
+    width: 100%;
+    max-width: 440px;
+    background: white;
+    padding: 35px;
+    border: 1px solid var(--admin-border);
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(36, 76, 61, 0.08);
+}
+
+.admin-login-brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 20px;
+    width: 60px;
+    height: 60px;
+    background: var(--admin-primary);
+    color: white;
+    border-radius: 14px;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.admin-login-card h1 {
+    color: var(--admin-primary);
+    text-align: center;
+    font-size: 26px;
+    margin: 0 0 12px;
+}
+
+.admin-login-description {
+    text-align: center;
+    font-size: 14px;
+    color: var(--admin-muted);
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+.admin-login-btn {
+    width: 100%;
+    padding: 13px;
+}
+
+.admin-return-link {
+    display: block;
+    margin-top: 24px;
+    text-align: center;
+    color: var(--admin-primary);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.admin-return-link:hover {
+    text-decoration: underline;
+}
+
+/* TEMPORARY MANAGEMENT PAGES */
+
+.admin-placeholder {
+    background: var(--admin-background);
+    border: 1px dashed #B9CBBE;
+    border-radius: 10px;
+    padding: 30px;
+    margin-top: 25px;
+    text-align: center;
+}
+
+.admin-placeholder h3 {
+    color: var(--admin-primary);
+    margin-top: 0;
+}
+
+.admin-placeholder p {
+    color: var(--admin-muted);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+
+    .admin-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-shell {
+        grid-template-columns: 190px minmax(0, 1fr);
+    }
+
+    .admin-main {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .admin-ui {
+        margin: 15px auto;
+        border-radius: 10px;
+    }
+
+    .admin-shell {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .admin-sidebar {
+        padding: 14px;
+        border-right: 0;
+        border-bottom: 1px solid var(--admin-border);
+    }
+
+    .admin-navigation {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .admin-navigation .admin-nav-link {
+        width: auto;
+    }
+
+    .admin-sidebar-divider {
+        margin: 12px 0;
+    }
+
+    .admin-main {
+        padding: 18px;
+    }
+
+    .admin-header {
+        padding: 16px;
+    }
+
+    .admin-user strong {
+        max-width: 120px;
+        overflow-wrap: anywhere;
+    }
+
+    .admin-card {
+        padding: 16px;
+    }
+
+    .admin-card-heading {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .admin-stats-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .admin-header {
+        flex-wrap: wrap;
+    }
+
+    .admin-login-card {
+        padding: 24px;
+    }
+
+    .admin-login-page {
+        padding: 25px 12px;
+    }
+
+    .admin-quick-actions .admin-btn {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .admin-ui *,
+    .admin-login-page * {
+        transition: none;
+    }
+}

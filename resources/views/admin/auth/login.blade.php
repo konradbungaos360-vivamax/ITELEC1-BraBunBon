@@ -1,69 +1,90 @@
+
 @extends('layouts.app')
 
 @section('title', 'Administrator Login')
 
+@push('styles')
+    <link rel="stylesheet"
+          href="{{ asset('css/admin.css') }}">
+@endpush
+
 @section('content')
 
-<div style="max-width: 450px; margin: 50px auto;
-            padding: 25px; background: white;
-            border-radius: 12px;">
+<div class="admin-login-page">
 
-    <h1 style="color: #244C3D;">
-        Administrator Login
-    </h1>
+    <div class="admin-login-card">
 
-    <p>Sign in to manage BraBunBon Boarding House.</p>
+        <div class="admin-login-brand">B</div>
 
-    @if ($errors->any())
-        <div style="color: #B91C1C; margin-bottom: 15px;">
-            @foreach ($errors->all() as $error)
-                <p>{{ $error }}</p>
-            @endforeach
-        </div>
-    @endif
+        <h1>Administrator Login</h1>
 
-    <form method="POST"
-          action="{{ route('admin.login.store') }}">
+        <p class="admin-login-description">
+            Sign in to manage BraBunBon Boarding House.
+        </p>
 
-        @csrf
+        <form method="POST"
+              action="{{ route('admin.login.store') }}">
 
-        <div style="margin-bottom: 15px;">
-            <label for="email">Email address</label>
+            @csrf
 
-            <input
-                type="email"
-                id="email"
-                name="email"
-                value="{{ old('email') }}"
-                autocomplete="username"
-                required
-                style="width: 100%; padding: 10px;">
-        </div>
+            <div class="admin-form-group">
 
-        <div style="margin-bottom: 15px;">
-            <label for="password">Password</label>
+                <label for="email">Email Address</label>
 
-            <input
-                type="password"
-                id="password"
-                name="password"
-                autocomplete="current-password"
-                required
-                style="width: 100%; padding: 10px;">
-        </div>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value="{{ old('email') }}"
+                    placeholder="Enter your email address"
+                    autocomplete="username"
+                    required
+                    class="admin-input
+                        @error('email') invalid @enderror">
 
-        <button type="submit"
-                style="width: 100%; padding: 12px;
-                       background: #244C3D; color: white;
-                       border: none; border-radius: 6px;">
-            Sign In
-        </button>
+                @error('email')
+                    <small class="admin-field-error">
+                        {{ $message }}
+                    </small>
+                @enderror
 
-    </form>
+            </div>
 
-    <p style="margin-top: 20px;">
-        <a href="{{ url('/') }}">Return to public website</a>
-    </p>
+            <div class="admin-form-group">
+
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                    class="admin-input
+                        @error('password') invalid @enderror">
+
+                @error('password')
+                    <small class="admin-field-error">
+                        {{ $message }}
+                    </small>
+                @enderror
+
+            </div>
+
+            <button type="submit"
+                    class="admin-btn admin-login-btn">
+                Sign In
+            </button>
+
+        </form>
+
+        <a href="{{ url('/') }}"
+           class="admin-return-link">
+            Return to Public Website
+        </a>
+
+    </div>
 
 </div>
 

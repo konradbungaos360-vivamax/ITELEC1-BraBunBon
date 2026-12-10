@@ -1,62 +1,37 @@
-@extends('layouts.app')
+
+@extends('layouts.admin')
 
 @section('title', $title)
 
-@section('content')
+@section('admin-heading', $title)
 
-<div style="max-width: 900px; margin: 40px auto;
-            padding: 25px;">
+@section('admin-description',
+    'BraBunBon management system.')
 
-    <h1 style="color: #244C3D;">
-        {{ $title }}
-    </h1>
+@section('admin-content')
+
+<section class="admin-card">
+
+    <h2>{{ $title }}</h2>
 
     <p>{{ $description }}</p>
 
-    <p>
-        Signed in as:
-        <strong>{{ auth()->user()->name }}</strong>
-    </p>
+    <div class="admin-placeholder">
 
-    <hr>
+        <h3>Management Page</h3>
 
-    <nav style="display: flex; flex-wrap: wrap;
-                gap: 20px; margin: 20px 0;">
+        <p>
+            This section is currently being prepared
+            for the next development step.
+        </p>
 
-        <a href="{{ route('admin.dashboard') }}">
-            Dashboard
+        <a href="{{ route('admin.dashboard') }}"
+           class="admin-btn">
+            Return to Dashboard
         </a>
 
-        <a href="{{ route('admin.accommodations.index') }}">
-            Manage Accommodations
-        </a>
+    </div>
 
-        <a href="{{ route('admin.reservations.index') }}">
-            Manage Reservations
-        </a>
-
-        <a href="{{ url('/') }}">
-            Public Website
-        </a>
-
-    </nav>
-
-    <form method="POST"
-          action="{{ route('admin.logout') }}">
-
-        @csrf
-
-        <button type="submit"
-                style="padding: 10px 20px;
-                       background: #244C3D;
-                       color: white;
-                       border: none;
-                       border-radius: 6px;">
-            Sign Out
-        </button>
-
-    </form>
-
-</div>
+</section>
 
 @endsection
