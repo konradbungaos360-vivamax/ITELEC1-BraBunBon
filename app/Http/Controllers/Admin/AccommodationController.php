@@ -486,6 +486,82 @@ class AccommodationController extends Controller
     // Delete an accommodation.
     public function destroy(Accommodation $accommodation)
     {
-        abort(501, 'Accommodation deletion is not yet implemented.');
-    }
+        try {
+
+            DB::transaction(function () use ($accommodation) {
+
+                // Lock the accommodation record.
+                $lockedAccommodation = Accommodation::query()
+                    ->whereKey($accommodation->id)
+                    ->lockForUpdate()
+                    ->firstOrFail();
+
+                // Protect existing reservation history.
+                if ($lockedAccommodation->reservations()->exists()) {
+
+                    throw ValidationException::withMessages([
+                        'accommodation' =>
+                            'This accommodation cannot be deleted because it has existing reservation records.',
+                    ]);
+
+                }
+
+                // Prevent deletion when allocated spaces exist
+                // or inventory information is inconsistent.
+                if (
+                    $lockedAccommodation->capacity < 1 ||
+                    $lockedAccommodation->vacancies !==
+                        $lockedAccommodation->capacity
+                ) {
+
+                    throw ValidationException::withMessages([
+                        'accommodation' =>
+                            'This accommodation cannot be deleted because its capacity and vacancies are inconsistent or spaces are still allocated.',
+                    ]);
+
+                }
+
+                // Delete the eligible accommodation.
+                if (!$lockedAccommodation->delete()) {
+
+                    throw new RuntimeException(
+                        'Accommodation deletion failed.'
+                    );
+
+                }
+
+            });
+
+        } catch (ValidationException $exception) {
+
+            return redirect()
+                ->route('admin.accommodations.index')
+                ->with(
+                    'error',
+                    $exception->errors()['accommodation'][0]
+                        ?? 'This accommodation cannot be deleted.'
+                );
+
+        } catch (Throwable $exception) {
+
+            report($exception);
+
+            return redirect()
+                ->route('admin.accommodations.index')
+                ->with(
+                    'error',
+                    'Unable to delete the accommodation. Please try again.'
+                );
+
+        }
+
+    // Redirect with a success flash notification.
+    return redirect()
+        ->route('admin.accommodations.index')
+        ->with(
+            'success',
+            'Accommodation deleted successfully.'
+        );
+}
+
 }

@@ -944,3 +944,53 @@
     }
 }
 
+
+/* ========================================
+   ADMIN ACCOMMODATION DELETION
+   ======================================== */
+
+.admin-delete-form {
+    display: inline-flex;
+    margin: 0;
+    padding: 0;
+}
+
+.admin-table-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.admin-table-actions .admin-btn {
+    white-space: nowrap;
+}
+
+.admin-btn-protected {
+    background: #E5E7EB;
+    border-color: #D1D5DB;
+    color: #6B7280;
+    cursor: not-allowed;
+}
+
+.admin-btn-protected:hover {
+    background: #E5E7EB;
+    border-color: #D1D5DB;
+    color: #6B7280;
+}
+
+.admin-btn-protected:disabled {
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+.admin-accommodation-table {
+    min-width: 950px;
+}
+
+@media (max-width: 600px) {
+
+    .admin-table-actions {
+        flex-wrap: nowrap;
+    }
+}

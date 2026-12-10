@@ -233,19 +233,75 @@
 
                         <td>
 
-                            <div class="admin-table-actions">
+                            
+                        <div class="admin-table-actions">
 
-                                <a href="{{ route(
-                                    'admin.accommodations.edit',
-                                    $accommodation
-                                ) }}"
-                                   class="admin-btn
-                                          admin-btn-outline
-                                          admin-btn-small">
-                                    Edit
-                                </a>
+                            {{-- EDIT ACCOMMODATION --}}
 
-                            </div>
+                            <a href="{{ route(
+                                'admin.accommodations.edit',
+                                $accommodation
+                            ) }}"
+                            class="admin-btn
+                                    admin-btn-outline
+                                    admin-btn-small">
+
+                                Edit
+
+                            </a>
+
+                            {{-- DELETE ACCOMMODATION --}}
+
+                            @if (
+                                $accommodation->reservations_count === 0 &&
+                                (int) $accommodation->capacity >= 1 &&
+                                (int) $accommodation->vacancies ===
+                                    (int) $accommodation->capacity
+                            )
+
+                                <form
+                                    method="POST"
+                                    action="{{ route(
+                                        'admin.accommodations.destroy',
+                                        $accommodation
+                                    ) }}"
+                                    class="admin-delete-form"
+                                    onsubmit="return confirm('Are you sure you want to delete this accommodation? This action cannot be undone.');">
+
+                                    @csrf
+
+                                    @method('DELETE')
+
+                                    <button
+                                        type="submit"
+                                        class="admin-btn
+                                            admin-btn-danger
+                                            admin-btn-small">
+
+                                        Delete
+
+                                    </button>
+
+                                </form>
+
+                            @else
+
+                                <button
+                                    type="button"
+                                    class="admin-btn
+                                        admin-btn-small
+                                        admin-btn-protected"
+                                    title="Accommodations with reservation history or allocated spaces cannot be deleted."
+                                    disabled>
+
+                                    Protected
+
+                                </button>
+
+                            @endif
+
+                        </div>
+
 
                         </td>
 
