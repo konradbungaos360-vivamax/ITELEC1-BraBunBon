@@ -2130,3 +2130,71 @@ button, input, select, textarea {
         gap: 20px;
     }
 }
+
+
+/* ========================================
+   PUBLIC HEADER ADMIN ACCESS
+   ======================================== */
+
+.public-header-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 8px;
+}
+
+.public-header-actions .public-admin-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px;
+    border: 1px solid #DCE8DF;
+    border-radius: 6px;
+    background: transparent;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.public-header-actions .public-admin-link:hover {
+    background: #DCE8DF;
+    color: #244C3D;
+    border-color: #DCE8DF;
+}
+
+.public-header-actions .public-admin-link:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 4px;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+
+    .public-header-actions {
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .public-header-actions .public-admin-link {
+        padding: 7px 12px;
+        font-size: 12px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .public-header-actions .public-admin-link {
+        transition: none;
+    }
+
+}

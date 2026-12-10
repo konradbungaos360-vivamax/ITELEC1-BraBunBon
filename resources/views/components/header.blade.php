@@ -15,9 +15,39 @@
             </div>
         </a>
 
+<div class="public-header-actions">
+
         <div class="header-location">
             Mandaue City, Cebu
         </div>
+
+
+            @unless (request()->routeIs('admin.*'))
+
+                @if (auth()->check() && auth()->user()->is_admin)
+
+                    <a href="{{ route('admin.dashboard') }}"
+                    class="public-admin-link">
+
+                        Admin Dashboard
+
+                    </a>
+
+                @else
+
+                    <a href="{{ route('admin.login') }}"
+                    class="public-admin-link">
+
+                        Admin Login
+
+                    </a>
+
+                @endif
+
+            @endunless
+
+</div>
+
 
     </div>
 </header>
